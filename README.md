@@ -1,75 +1,108 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Pulso Abierto
 
-Currently, two official plugins are available:
+Pulso Abierto es una aplicación web que permite consultar
+las cotizaciones de Bitcoin, Ethereum y Solana en dólares,
+euros y pesos argentinos.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+La aplicación permite buscar criptomonedas, consultar sus
+detalles y marcar las que queremos guardar como favoritas.
+Los favoritos se mantienen después de recargar la página.
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- TypeScript
+- Vite
+- React Router
+- Zustand
+- Zod
+- Vitest
+- Testing Library
+- API de CoinGecko
+- CSS
+- GitHub
+- Vercel
 
-## Expanding the ESLint configuration
+## Instalación
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Para instalar las dependencias del proyecto:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+    npm install
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Ejecutar la aplicación
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+    npm run dev
 
-```
+## Ejecutar las pruebas
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+    npm run test
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Revisar el código
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+    npm run lint
 
-```
+## Generar el build
+
+    npm run build
+
+## Comprobar la versión productiva
+
+    npm run preview
+
+## Mejora de mantenibilidad
+
+Al revisar el proyecto encontré que el código del botón
+de favoritos estaba repetido en las tarjetas y en la
+página de detalle.
+
+Para mejorar esto creé un componente llamado FavoriteButton,
+que se utiliza en las dos vistas.
+
+De esta forma evité repetir código y logré que sea más
+fácil de modificar en un futuro, sin cambiar el funcionamiento
+ni el diseño de la aplicación.
+
+Después del cambio comprobé el funcionamiento de los
+favoritos, ejecuté las pruebas y verifiqué que el proyecto
+siguiera compilando correctamente.
+
+## Publicación
+
+El proyecto fue subido a GitHub y publicado en Vercel.
+
+También incorporé el archivo vercel.json para que las
+rutas de detalle funcionen correctamente al recargar
+la página.
+
+## Variables de entorno
+
+La aplicación no necesita variables de entorno, ya que
+utiliza la API pública de CoinGecko.
+
+## Enlaces del proyecto
+
+Repositorio de GitHub:
+https://github.com/francopro369-ux/pulso-abierto-m4
+
+Aplicación publicada:
+https://pulso-abierto-m4.vercel.app
+
+## Verificación final
+
+- Pruebas automatizadas: 6 de 6 aprobadas.
+- Archivos de pruebas: 3 de 3 aprobados.
+- ESLint: sin errores.
+- Build: generado correctamente.
+- Preview: comprobado correctamente.
+- Despliegue en Vercel: realizado correctamente.
+- Navegación y favoritos: comprobados.
+- Formulario y validación: comprobados.
+- Vista móvil y de escritorio: comprobadas.
+- Fecha de verificación: 13/12/2026.
+
+## Autor
+
+Franco Altamirano
+
+Programación Web - Actividad 4
